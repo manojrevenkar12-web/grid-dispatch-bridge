@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grid-dispatch-bridge
+spec:
+  # One active gateway: each RTU accepts a single controlling station per connection set,
+  # and two dispatchers would fight over the set-points. Recreate, not RollingUpdate, so the
+  # old pod has closed its IEC 104 links before the new one opens them.
+  replicas: 1
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /actuator/prometheus
+    spec:
+      serviceAccountName: grid-dispatch-bridge
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: app
+          image: ghcr.io/manojrevenkar12-web/grid-dispatch-bridge:latest
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: grid-dispatch-bridge
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef: { name: grid-dispatch-bridge, key: db-user }
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: grid-dispatch-bridge, key: db-password }
+            - name: VIEWER_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: grid-dispatch-bridge, key: viewer-password }
+            - name: TRADER_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: grid-dispatch-bridge, key: trader-password }
+            - name: DISPATCHER_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: grid-dispatch-bridge, key: dispatcher-password }
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef: { name: grid-dispatch-bridge, key: anthropic-api-key, optional: true }
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: http }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 20
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits: { memory: 1Gi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}

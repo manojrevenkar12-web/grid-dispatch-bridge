@@ -1,0 +1,6 @@
+build
+.gradle
+dashboard/node_modules
+dashboard/dist
+reports
+docs

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grid-dispatch-bridge
+data:
+  KAFKA_BOOTSTRAP: kafka.trading.svc.cluster.local:9092
+  DB_URL: jdbc:postgresql://postgres.grid-dispatch.svc.cluster.local:5432/gridbridge
+  RTU_BESS: 10.40.11.10:2404
+  RTU_HYDRO: 10.40.12.10:2404
+  RTU_WIND: 10.40.13.10:2404
+  RTU_SOLAR: 10.40.14.10:2404

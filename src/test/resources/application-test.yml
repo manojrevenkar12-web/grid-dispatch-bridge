@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:gridbridge;MODE=PostgreSQL;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+gridbridge:
+  kafka:
+    enabled: false
+  dispatch:
+    initial-delay: 1h
+  rtus: {}
+  users:
+    - name: viewer
+      password: v
+      roles: [VIEWER]
+    - name: trader
+      password: t
+      roles: [TRADER]
+    - name: dispatcher
+      password: d
+      roles: [DISPATCHER]

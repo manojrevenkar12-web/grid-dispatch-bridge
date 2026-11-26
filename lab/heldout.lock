@@ -1,0 +1,6 @@
+run 2026-11-26T18:42:33.231843434Z
+sha256 648e549c55c37d367559a7a32d55bee3e2f49af773f36035af12bd554f078e3b
+seeds 1001,1002,1003,1004,1005
+days 365
+rerun because ADR 0005 (safe hold for an untrusted battery); first run kept in reports/history/heldout-v1.*
+previous run 2026-11-26T18:36:28.642853868Z

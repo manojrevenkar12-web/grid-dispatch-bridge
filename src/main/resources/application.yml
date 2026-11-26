@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: grid-dispatch-bridge
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/gridbridge}
+    username: ${DB_USER:gridbridge}
+    password: ${DB_PASSWORD:gridbridge}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+    consumer:
+      auto-offset-reset: earliest
+
+gridbridge:
+  topics:
+    schedules: gridbridge.schedules
+    telemetry: gridbridge.telemetry
+    setpoints: gridbridge.setpoint-commands
+    acks: gridbridge.command-acks
+    deviations: gridbridge.deviations
+  dispatch:
+    interval: 60s
+    interlocks: true
+    deviation-alert-mw: 5
+  kafka:
+    enabled: ${KAFKA_ENABLED:true}
+  assistant:
+    api-key: ${ANTHROPIC_API_KEY:}
+  # Plant RTU endpoints (host:port). The sim profile starts its own and ignores these.
+  rtus:
+    bess-hh-01: ${RTU_BESS:rtu-bess:2404}
+    hydro-01: ${RTU_HYDRO:rtu-hydro:2404}
+    wind-nord-01: ${RTU_WIND:rtu-wind:2404}
+    solar-ost-01: ${RTU_SOLAR:rtu-solar:2404}
+  users:
+    - name: viewer
+      password: ${VIEWER_PASSWORD:change-me}
+      roles: [VIEWER]
+    - name: trader
+      password: ${TRADER_PASSWORD:change-me}
+      roles: [TRADER]
+    - name: dispatcher
+      password: ${DISPATCHER_PASSWORD:change-me}
+      roles: [DISPATCHER]
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,info
+  endpoint:
+    health:
+      probes:
+        enabled: true

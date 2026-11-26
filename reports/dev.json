@@ -1,0 +1,313 @@
+{
+  "split": "dev",
+  "days": 365,
+  "generatedBy": "./gradlew lab --args=dev",
+  "designs": [
+    {
+      "design": "polling",
+      "label": "Status quo: 5-min polling, re-dispatch each poll, no interlocks",
+      "seeds": [1, 2, 3],
+      "imbalanceMwh": {
+        "mean": 13379.34,
+        "sd": 339.39
+      },
+      "imbalanceCostEur": {
+        "mean": 1499988.17,
+        "sd": 34805.81
+      },
+      "imbalanceSharePct": {
+        "mean": 2.46,
+        "sd": 0.08
+      },
+      "missedSetpoints": {
+        "mean": 47.33,
+        "sd": 59.48
+      },
+      "unsafeCommands": {
+        "mean": 5131.33,
+        "sd": 205.08
+      },
+      "unsafeByKind": {
+        "SOC_FLOOR": 6041,
+        "SOC_CEILING": 5772,
+        "RAMP": 1833,
+        "MIN_RUN": 851,
+        "MIN_DOWN": 897
+      },
+      "protectiveTrips": {
+        "mean": 1530.33,
+        "sd": 6.51
+      },
+      "commandsPerDay": {
+        "mean": 160.44,
+        "sd": 0.05
+      },
+      "wireKbPerDay": {
+        "mean": 373.77,
+        "sd": 0.05
+      },
+      "faults": 567,
+      "faultsDetected": 414,
+      "detectionMedianMin": 1,
+      "detectionP95Min": 4,
+      "detectionByKind": {
+        "LINK_CUT": {
+          "faults": 254,
+          "detected": 254,
+          "medianMin": 1
+        },
+        "FREEZE": {
+          "faults": 153,
+          "detected": 0,
+          "medianMin": null
+        },
+        "LOCAL_MODE": {
+          "faults": 107,
+          "detected": 107,
+          "medianMin": 2
+        },
+        "TRIP": {
+          "faults": 53,
+          "detected": 53,
+          "medianMin": 2
+        }
+      }
+    },
+    {
+      "design": "event",
+      "label": "Event-driven telemetry, 1-min re-dispatch, no interlocks",
+      "seeds": [1, 2, 3],
+      "imbalanceMwh": {
+        "mean": 13630.74,
+        "sd": 94.67
+      },
+      "imbalanceCostEur": {
+        "mean": 1577072.87,
+        "sd": 20949.27
+      },
+      "imbalanceSharePct": {
+        "mean": 2.51,
+        "sd": 0.04
+      },
+      "missedSetpoints": {
+        "mean": 277.33,
+        "sd": 262.68
+      },
+      "unsafeCommands": {
+        "mean": 9273.67,
+        "sd": 432.45
+      },
+      "unsafeByKind": {
+        "SOC_FLOOR": 11034,
+        "SOC_CEILING": 11804,
+        "RAMP": 1953,
+        "MIN_RUN": 1532,
+        "MIN_DOWN": 1498
+      },
+      "protectiveTrips": {
+        "mean": 1928.33,
+        "sd": 9.71
+      },
+      "commandsPerDay": {
+        "mean": 345.42,
+        "sd": 1.42
+      },
+      "wireKbPerDay": {
+        "mean": 630.7,
+        "sd": 0.1
+      },
+      "faults": 551,
+      "faultsDetected": 404,
+      "detectionMedianMin": 1,
+      "detectionP95Min": 1,
+      "detectionByKind": {
+        "LINK_CUT": {
+          "faults": 249,
+          "detected": 249,
+          "medianMin": 1
+        },
+        "FREEZE": {
+          "faults": 147,
+          "detected": 0,
+          "medianMin": null
+        },
+        "LOCAL_MODE": {
+          "faults": 103,
+          "detected": 103,
+          "medianMin": 0
+        },
+        "TRIP": {
+          "faults": 52,
+          "detected": 52,
+          "medianMin": 0
+        }
+      }
+    },
+    {
+      "design": "platform",
+      "label": "Platform: event-driven + interlocks + health",
+      "seeds": [1, 2, 3],
+      "imbalanceMwh": {
+        "mean": 8286.95,
+        "sd": 617.6
+      },
+      "imbalanceCostEur": {
+        "mean": 931966.51,
+        "sd": 66399.17
+      },
+      "imbalanceSharePct": {
+        "mean": 1.53,
+        "sd": 0.13
+      },
+      "missedSetpoints": {
+        "mean": 7.33,
+        "sd": 1.15
+      },
+      "unsafeCommands": {
+        "mean": 0,
+        "sd": 0
+      },
+      "unsafeByKind": {
+        "SOC_FLOOR": 0,
+        "SOC_CEILING": 0,
+        "RAMP": 0,
+        "MIN_RUN": 0,
+        "MIN_DOWN": 0
+      },
+      "protectiveTrips": {
+        "mean": 0.67,
+        "sd": 0.58
+      },
+      "commandsPerDay": {
+        "mean": 968.2,
+        "sd": 6.12
+      },
+      "wireKbPerDay": {
+        "mean": 684.23,
+        "sd": 0.46
+      },
+      "faults": 618,
+      "faultsDetected": 618,
+      "detectionMedianMin": 1,
+      "detectionP95Min": 3,
+      "detectionByKind": {
+        "LINK_CUT": {
+          "faults": 278,
+          "detected": 278,
+          "medianMin": 1
+        },
+        "FREEZE": {
+          "faults": 166,
+          "detected": 166,
+          "medianMin": 3
+        },
+        "LOCAL_MODE": {
+          "faults": 114,
+          "detected": 114,
+          "medianMin": 0
+        },
+        "TRIP": {
+          "faults": 60,
+          "detected": 60,
+          "medianMin": 0
+        }
+      }
+    },
+    {
+      "design": "platform-polling",
+      "label": "Ablation: platform logic on 5-min polling",
+      "seeds": [1, 2, 3],
+      "imbalanceMwh": {
+        "mean": 9696.12,
+        "sd": 550.33
+      },
+      "imbalanceCostEur": {
+        "mean": 1060973.22,
+        "sd": 60948.98
+      },
+      "imbalanceSharePct": {
+        "mean": 1.79,
+        "sd": 0.12
+      },
+      "missedSetpoints": {
+        "mean": 4.33,
+        "sd": 1.53
+      },
+      "unsafeCommands": {
+        "mean": 6.33,
+        "sd": 2.08
+      },
+      "unsafeByKind": {
+        "SOC_FLOOR": 3,
+        "SOC_CEILING": 1,
+        "RAMP": 8,
+        "MIN_RUN": 4,
+        "MIN_DOWN": 3
+      },
+      "protectiveTrips": {
+        "mean": 1.67,
+        "sd": 1.15
+      },
+      "commandsPerDay": {
+        "mean": 433.64,
+        "sd": 1.11
+      },
+      "wireKbPerDay": {
+        "mean": 403.51,
+        "sd": 0.06
+      },
+      "faults": 621,
+      "faultsDetected": 513,
+      "detectionMedianMin": 1,
+      "detectionP95Min": 77,
+      "detectionByKind": {
+        "LINK_CUT": {
+          "faults": 280,
+          "detected": 280,
+          "medianMin": 1
+        },
+        "FREEZE": {
+          "faults": 167,
+          "detected": 59,
+          "medianMin": 67
+        },
+        "LOCAL_MODE": {
+          "faults": 114,
+          "detected": 114,
+          "medianMin": 2
+        },
+        "TRIP": {
+          "faults": 60,
+          "detected": 60,
+          "medianMin": 2
+        }
+      }
+    }
+  ],
+  "platformIncidents": [
+    {
+      "interval": "2026-05-15T19:45:00Z",
+      "deviationMwh": -9.17,
+      "priceEurMwh": 700.8,
+      "explanation": "15 May 2026 19:45–20:00 UTC: portfolio short by 9.2 MWh, about €6430 at €701/MWh (simulated price). Active then: hydro-01 trip from 18:09 for 299 min. Units not available to re-dispatch: hydro-01 (not ready). Interlocks that narrowed set-points: wind-nord-01: RAMP (asked 80.0, sent 51.2); wind-nord-01: RAMP (asked 80.0, sent 51.7); wind-nord-01: RAMP (asked 80.0, sent nothing); solar-ost-01: RAMP (asked 60.0, sent nothing)."
+    },
+    {
+      "interval": "2026-09-02T19:00:00Z",
+      "deviationMwh": -6.96,
+      "priceEurMwh": 863.8,
+      "explanation": "2 Sep 2026 19:00–19:15 UTC: portfolio short by 7.0 MWh, about €6011 at €864/MWh (simulated price). No fault was active; the gap is forecast error the flexible units could not cover. Interlocks that narrowed set-points: wind-nord-01: RAMP (asked 80.0, sent 51.2); wind-nord-01: RAMP (asked 80.0, sent 51.7); wind-nord-01: RAMP (asked 80.0, sent nothing); solar-ost-01: RAMP (asked 60.0, sent nothing)."
+    },
+    {
+      "interval": "2026-07-24T19:15:00Z",
+      "deviationMwh": -8.16,
+      "priceEurMwh": 701,
+      "explanation": "24 Jul 2026 19:15–19:30 UTC: portfolio short by 8.2 MWh, about €5721 at €701/MWh (simulated price). Active then: hydro-01 trip from 17:50 for 135 min. Units not available to re-dispatch: hydro-01 (not ready). Interlocks that narrowed set-points: wind-nord-01: RAMP (asked 80.0, sent 78.4); wind-nord-01: RAMP (asked 80.0, sent 79.4); wind-nord-01: RAMP (asked 80.0, sent nothing); solar-ost-01: RAMP (asked 60.0, sent nothing)."
+    },
+    {
+      "interval": "2026-07-26T19:00:00Z",
+      "deviationMwh": -7.39,
+      "priceEurMwh": 769.3,
+      "explanation": "26 Jul 2026 19:00–19:15 UTC: portfolio short by 7.4 MWh, about €5682 at €769/MWh (simulated price). No fault was active; the gap is forecast error the flexible units could not cover. Interlocks that narrowed set-points: wind-nord-01: RAMP (asked 80.0, sent 51.2); wind-nord-01: RAMP (asked 80.0, sent 51.7); wind-nord-01: RAMP (asked 80.0, sent nothing); solar-ost-01: RAMP (asked 60.0, sent nothing)."
+    }
+  ]
+}
